@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094611-8205-JavaheriFourVariableTriangle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every choice of $a,b$ as below, is the assertion that every nonnegative real quadruple in its given cyclic order satisfies\n\n$$\n\\left(\\sum_{i=1}^{4} x_i\\right)\n\\left(\\sum_{i=1}^{4} x_i^a x_{i+1}^b\\right)\n\\le \\left(\\sum_{i=1}^{4} x_i^c\\right)^2.\n$$\n\nequivalent to the conjunction of the three weak triangle inequalities\n\n$$\n\\sqrt a \\le \\sqrt b + 1,\\qquad\n\\sqrt b \\le \\sqrt a + 1,\\qquad\n1 \\le \\sqrt a + \\sqrt b.\n$$",
+          "title": "Javaheri’s square-root triangle prediction for the four-variable cyclic arrangement inequality",
+          "value": "The paper obtains its necessary condition by perturbing constant tuples. This prediction asks whether that condition alone guarantees the inequality for all nonnegative quadruples in their given cyclic order."
+        },
+        "zh": {
+          "statement": "对任意满足下述假设的 $a,b$，以下两个条件是否等价？其一，每个非负实数四元组按给定循环顺序都满足\n\n$$\n\\left(\\sum_{i=1}^{4} x_i\\right)\n\\left(\\sum_{i=1}^{4} x_i^a x_{i+1}^b\\right)\n\\le \\left(\\sum_{i=1}^{4} x_i^c\\right)^2.\n$$\n\n其二，以下三条允许取等的三角不等式同时成立\n\n$$\n\\sqrt a \\le \\sqrt b + 1,\\qquad\n\\sqrt b \\le \\sqrt a + 1,\\qquad\n1 \\le \\sqrt a + \\sqrt b.\n$$",
+          "title": "Javaheri 四元循环排列不等式的平方根三角判据猜想",
+          "value": "论文通过扰动常值四元组得到必要条件。这项预测询问，该条件能否保证不等式对给定循环顺序的所有非负四元组成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Javaheri"
+        ],
+        "locator": "arXiv:2610.33653v1, §8, PDF p. 10, the paragraph beginning “Taking n = 4, Conjecture 1.3 and Lemma 4.3 predict”. 第 8 节，PDF 第 10 页，以 “Taking n = 4, Conjecture 1.3 and Lemma 4.3 predict” 起首的一段。",
+        "path": "README.md",
+        "prior_credit": "Mohammad Javaheri states the four-variable prediction in §8. Proposition 3.1 proves the inequality in the smaller region where 1, a, and b satisfy the triangle inequalities. Theorem 1.2 gives a necessary condition for validity, and Lemma 4.3 identifies its four-variable form with the weak square-root triangle condition.",
+        "revision": "6251ca29860e3fcd4b666a487b34a9ff69511e8d",
+        "sha256": "49edbb2159d015dd3123695327362eb1a43cbc8a53b13c8a1cdeb3dc79b93064"
+      },
+      "state": "preparing",
+      "target_digest": "5364221ab8145312206885dcebb112d5804ac519eb1bc4212a6ad2adfb978d8e"
+    }
+  }
 }
