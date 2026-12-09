@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premises admit a=0, b=0, and a+b=1. On a+b=1 the equation has c=1, as in the rearrangement case in §1.",
+      "clause": "parameter-domain-and-exponent",
+      "conclusion": "The exponent definition supplies c only to the powers in the right-hand sum of (1.1), which is then squared.",
+      "definitions": "The frozen exponent is the real quantity (a+b+1)/2 in §1 of the paper. It is determined by the two parameters.",
+      "dependencies": "The exponent uses ordinary real arithmetic. The target guards its uses with the parameter bounds stated in the manuscript.",
+      "hypotheses": "The two premises 0 ≤ a and 0 ≤ b are precisely the standing assumptions in §1 and apply to both directions of the equivalence.",
+      "nonvacuity": "The admissible domain contains, for example, (1,1) and (4,1). Both premises can hold while giving genuinely different instances of (1.1).",
+      "quantifiers": "The outer binder in wishpool_target_prop ranges over each ordered pair of real exponents a and b before introducing any tuple.",
+      "scope_and_credit": "Mohammad Javaheri states the parameter convention in §1, p. 1. The four-variable prediction in §8 uses the same exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero tuple and tuples with some zero coordinates are included. Real.rpow takes 0^0 to 1 and 0^t to 0 for positive t.",
+      "clause": "nonnegative-ordered-quadruples",
+      "conclusion": "The conclusion for each admissible function is the inequality in that function’s given cyclic order, as required by the manuscript.",
+      "definitions": "The four indices 0 through 3 represent x₁ through x₄. The term finRotate 4 i advances to the successor and sends index 3 to index 0.",
+      "dependencies": "Mathlib supplies Fin 4, finRotate, and Real.rpow. The universal pointwise premise in the target imposes coordinate nonnegativity.",
+      "hypotheses": "The domain guard 0 ≤ x i applies at every index. Repeated coordinates, arbitrary ordering, and zeros are admissible.",
+      "nonvacuity": "Both the constant tuple (1,1,1,1) and the nonconstant tuple (10,9,7,7) satisfy the domain guard.",
+      "quantifiers": "For each pair a,b, the validity assertion quantifies over every function Fin 4 → ℝ. A function indexes one ordered quadruple.",
+      "scope_and_credit": "Javaheri specifies nonnegative coordinates and modulo indexing in §1. Proposition 3.1 displays the same four cyclic pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is admitted by ≤. Since c ≥ 1/2, the all-zero tuple gives zero on both sides, including when a or b vanishes.",
+      "clause": "cyclic-inequality",
+      "conclusion": "The product of the first two sums is at most the square of the entire c-power sum, preserving the direction of equation (1.1).",
+      "definitions": "The middle sum multiplies the current coordinate to the power a by its cyclic successor to the power b. The other sums use powers 1 and c.",
+      "dependencies": "Finite sums use Mathlib’s BigOperators, real exponents use Real.rpow, and the outer square uses the natural exponent 2.",
+      "hypotheses": "The enclosing target supplies nonnegative a,b and all four inequalities 0 ≤ x i before invoking arrangementInequality.",
+      "nonvacuity": "For the all-ones tuple the two sides are both 16 for every allowed a,b. Changing the coordinates can change the truth of the inequality.",
+      "quantifiers": "All three sums range over the four indices of the same tuple. Parameters stay fixed while the sums run through those indices.",
+      "scope_and_credit": "This is Javaheri’s equation (1.1) on p. 1 specialized to four coordinates. Proposition 3.1 asserts validity on the linear triangle region.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factors sqrt(a)+sqrt(b)+1, −sqrt(a)+sqrt(b)+1, sqrt(a)−sqrt(b)+1, and sqrt(a)+sqrt(b)−1 give the weak boundary via Lemma 4.3.",
+      "clause": "weak-square-root-triangle",
+      "conclusion": "Each comparison is non-strict, and all three must hold. Lemma 4.3 gives the equivalent criterion (a+b−1)² ≤ 4ab at n=4.",
+      "definitions": "The three side lengths are Real.sqrt a, Real.sqrt b, and the real number 1, in the order specified by Lemma 4.3.",
+      "dependencies": "Mathlib supplies Real.sqrt and real order. The target directly spells out the geometric criterion equivalent to the non-strict quadratic bound.",
+      "hypotheses": "The outer nonnegativity assumptions let the real square roots represent actual nonnegative lengths, with zero length admitted.",
+      "nonvacuity": "The predicate is true at (1,1) and false at (0,0). At (4,1) it is true because the largest side equals the sum of the other two.",
+      "quantifiers": "The three triangle comparisons are evaluated for each fixed pair a,b. Their value is independent of the choice of tuple.",
+      "scope_and_credit": "Javaheri’s Lemma 4.3 supplies the square-root criterion. Theorem 1.2 makes it necessary for global four-variable validity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source’s a+b=1 case satisfies (1.1) by rearrangement. There both square roots are at most 1, and the square of their sum is at least 1.",
+      "clause": "four-variable-equivalence",
+      "conclusion": "The biconditional states necessity and sufficiency, matching the phrase exactly when in the four-variable prediction in §8.",
+      "definitions": "The left operand is global validity for the pair a,b in dimension four. The right operand is the single conjunction of weak triangle comparisons.",
+      "dependencies": "Theorem 1.2 and Lemma 4.3 explain necessity in the paper. The frozen proposition defines both operands from Mathlib and its local exponent and inequality.",
+      "hypotheses": "Both directions share the two nonnegative exponent assumptions. Pointwise coordinate nonnegativity applies inside the left operand.",
+      "nonvacuity": "At (4,1) the right operand is true and the tuple (10,9,7,7) makes the left operand false. The biconditional makes a substantive global claim.",
+      "quantifiers": "The universal quantifiers for a and b enclose the entire biconditional. The assertion about every nonnegative quadruple is its left operand.",
+      "scope_and_credit": "Javaheri makes this fixed-dimension prediction in §8, p. 10. The general dimension identity is Conjecture 1.3, while the later fixed-dimension disproof is TrureTuring’s.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "848948a5b5b674ba7132c7164a624b317c74bce8d3f79508ee35f97e4446e275",
+  "repository": "lean4human/L4H-20261209-094611-8205-JavaheriFourVariableTriangle",
+  "reviewer_operation": "site-review-5VnoTcc2kV0oGcsGjqr9e_u7WmZAPNaFpdR6iUVZbMI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchored clauses cover the parameter and coordinate domains, the exponent and complete cyclic inequality of §1, the non-strict square-root criterion of Lemma 4.3, and both directions of the §8 prediction. The square-root criterion is equivalent at n=4 to the non-strict reverse of Theorem 1.2’s failure condition. Proposition 3.1 establishes sufficiency on the linear triangle region. For a+b=1, §1 gives validity by rearrangement, and both square roots are at most one with sum at least one. The frozen manuscript and Lean target therefore cover the same full prediction, including that line and the equality boundaries.",
+  "source_digest": "49edbb2159d015dd3123695327362eb1a43cbc8a53b13c8a1cdeb3dc79b93064",
+  "target_id": "proposition"
+}
